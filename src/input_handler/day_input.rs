@@ -3,9 +3,9 @@ use std::io::{BufReader, Read};
 use std::ops::Deref;
 use std::path::Path;
 
-pub(crate) struct DayInput<'a, T: Deref<Target = &'a str>>(T);
+pub(crate) struct DayInput<T: Deref<Target = str>>(T);
 
-impl <'a, T: Deref<Target = &'a str>> Deref for DayInput<'a, T>{
+impl <T: Deref<Target = str>> Deref for DayInput<T>{
     type Target = T;
 
     fn deref(&self) -> &Self::Target {
@@ -13,7 +13,7 @@ impl <'a, T: Deref<Target = &'a str>> Deref for DayInput<'a, T>{
     }
 }
 
-impl <'a, T: Deref<Target = &'a str> + From<String>, P: AsRef<Path>> From<P> for DayInput<'a, T> {
+impl <T: Deref<Target = str> + From<String>, P: AsRef<Path>> From<P> for DayInput<T> {
     fn from(value: P) -> Self {
         let mut ret_string = String::new();
         BufReader::new(File::open(value).unwrap())

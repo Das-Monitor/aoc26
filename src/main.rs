@@ -1,6 +1,8 @@
-mod file_inputs;
-mod day;
-use day::DaySolver;
+mod input_handler;
+use input_handler::day_solver::DaySolver;
+
+mod input_transformer;
+mod output;
 
 mod day1;
 use day1::day1;
@@ -34,7 +36,9 @@ static PATHS: LazyLock<Paths> = LazyLock::new(|| Paths {
 
 fn main() {
     //day 1
-    DaySolver::new(PATHS.day1, 1, day1);
+    let day1 = DaySolver::new(PATHS.day1, 1, day1);
+
+    println!("{}", day1.solve())
 
     //day 2 (Currently not correct)
     /*run_day(DaySolution::new(PATHS.day2, 2, day2));
