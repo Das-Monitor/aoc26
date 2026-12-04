@@ -1,6 +1,6 @@
 use std::ops::Deref;
 use std::path::Path;
-use std::{ffi::OsStr, marker::PhantomData};
+use std::{marker::PhantomData};
 use std::fmt::Debug;
 use std::time::Instant;
 
@@ -8,8 +8,8 @@ use crate::file_inputs::{DayInput};
 
 pub(crate) struct DaySolver<'a, T, F, I, R>
 where 
-    T: Deref<Target = &'a str>,
-    I: From<DayInput<'a, T>>,
+    T: Deref<Target = &'a str> + 'a,
+    I: From<&'a DayInput<'a, T>>,
     R: Sized + Debug,
     F: Fn(I) -> R
 {
@@ -22,7 +22,7 @@ where
 impl <'a, T, F, I, R> DaySolver<'a, T, F, I, R>
 where 
     T: Deref<Target = &'a str> + From<String>,
-    I: From<DayInput<'a, T>>,
+    I: From<&'a DayInput<'a, T>>,
     R: Sized + Debug,
     F: Fn(I) -> R,
 {
@@ -39,14 +39,14 @@ where
 impl <'a, T, F, I, R> DaySolver<'a, T, F, I, R>
 where 
     T: Deref<Target = &'a str>,
-    I: From<DayInput<'a, T>>,
+    I: From<&'a DayInput<'a, T>>,
     R: Sized + Debug,
     F: Fn(I) -> R
 {
 
-    pub(crate) fn run_day(self) {
+    pub(crate) fn solve(&'a self) {
         let start = Instant::now();
-        let res = (self.solve_function)(self.input.into());
+        let res = (self.solve_function)(I::from(&self.input));
         let duration = start.elapsed();
         println!("Day {} Result: {:?}, Duration: {:?}", self.day_number, res, duration)
     }
