@@ -1,15 +1,25 @@
 use std::ffi::OsStr;
 use std::fs::File;
 use std::io::{BufReader, Read};
+use std::ops::Deref;
+use std::path::Path;
 
-pub(crate) fn get_input(path_string: &OsStr) -> String {
-    let mut ret_string = String::new();
-    BufReader::new(File::open(path_string).unwrap())
+pub(crate) struct DayInput<'a, T: Deref<Target = &'a str>>(T);
+
+impl <'a, T: Deref<Target = &'a str>> Deref for DayInput<'a, T>{
+    type Target = T;
+
+    fn deref(&self) -> &Self::Target {
+        &self.0
+    }
+}
+
+impl <'a, T: Deref<Target = &'a str> + From<String>, P: AsRef<Path>> From<P> for DayInput<'a, T> {
+    fn from(value: P) -> Self {
+        let mut ret_string = String::new();
+        BufReader::new(File::open(value).unwrap())
         .read_to_string(&mut ret_string)
         .unwrap();
-    ret_string
-}
-
-pub(crate) fn get_lines(string: &str) -> Vec<&str> {
-    string.trim().lines().collect()
-}
+        DayInput(ret_string.into())
+    }
+}  
