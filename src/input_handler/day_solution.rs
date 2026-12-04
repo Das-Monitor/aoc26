@@ -1,7 +1,7 @@
 use std::fmt::{self, Display};
 use chrono::TimeDelta;
 
-pub(super) struct DaySolution<R: Display> {
+pub(crate) struct DaySolution<R: Display> {
     day_number: u32,
     result: R,
     duration: TimeDelta

@@ -8,7 +8,7 @@ use std::time::{Instant};
 use super::day_solution::DaySolution;
 use super::day_input::{DayInput};
 
-pub(crate) struct DaySolver<T, F, I, R>
+pub(crate) struct DaySolver<F, I, R, T = Rc<str>>
 where 
     T: Deref<Target = str>,
     I: From<DayInput<T>>,
@@ -21,9 +21,10 @@ where
     phantom: PhantomData<(I, R)>,
 }
 
-impl <F, I, R> DaySolver<Rc<str>, F, I, R>
+impl <T, F, I, R> DaySolver<F, I, R, T>
 where 
-    I: From<DayInput<Rc<str>>>,
+    T: Deref<Target = str> + From<String>,
+    I: From<DayInput<T>>,
     R: Display,
     F: Fn(I) -> R,
 {
@@ -36,7 +37,7 @@ where
     }
 }
 
-impl <T, F, I, R> DaySolver<T, F, I, R>
+impl <T, F, I, R> DaySolver<F, I, R, T>
 where 
     T: Deref<Target = str>,
     I: From<DayInput<T>>,
