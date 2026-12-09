@@ -4,6 +4,8 @@ use input_handler::day_solver::DaySolver;
 mod input_transformer;
 mod output;
 
+mod input_getter;
+
 mod day1;
 use day1::day1;
 
