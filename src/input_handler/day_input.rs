@@ -15,7 +15,7 @@ impl <T: Deref<Target = str>> Deref for DayInput<T>{
     }
 }
 
-impl <T: Deref<Target = str> + From<String>, P: AsRef<Path>> TryFrom<P> for DayInput<T> {
+impl <T: Deref<Target = str> + From<String>, P: Deref<Target = Path>> TryFrom<P> for DayInput<T> {
     type Error = io::Error;
     
     fn try_from(value: P) -> Result<Self, Error> {
@@ -23,5 +23,11 @@ impl <T: Deref<Target = str> + From<String>, P: AsRef<Path>> TryFrom<P> for DayI
         BufReader::new(File::open(value).unwrap())
         .read_to_string(&mut ret_string)?;
         Ok(DayInput(ret_string.into()))
+    }
+}
+
+impl From<String> for DayInput<String> {
+    fn from(value: String) -> Self {
+        Self(value)
     }
 }
